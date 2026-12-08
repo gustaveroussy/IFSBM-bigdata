@@ -78,46 +78,42 @@ We will proceed in four steps:
 
 # 2. Get familiar with R notebooks
 
-## 2.1 What is an R notebook
+## 2.1 What is a notebook (and how to use this one on Google Colab)
 
-An  *R notebook* is an R Markdown document (*.Rmd*) with text parts and R code parts (called *chunks*) that can be
-executed independently and interactively. R notebooks can be rendered (or knit) into different formats (*.pdf*, *.html*,
-*.docx*) using a renderer.  The `rmarkdown` R package ([see doc
-here](https://cran.r-project.org/web/packages/rmarkdown/rmarkdown.pdf)) provides a lot of functions to render a
-notebook.
+This session is a *notebook*: a document made of text parts and of R code parts (called *chunks*) that can be executed
+independently and interactively. The notebook you are reading is a `*.ipynb` file opened in
+[Google Colab](https://colab.research.google.com), which runs it on a machine in the cloud with R already installed:
+you need nothing on your own computer except a web browser and a Google account.
 
-Running `render('TP1.Rmd', html_document())` from the R console will create a
-file *TP1.html*  that you can then open with your favorite web browser.
+Four rules are enough to follow this session.
 
-`RStudio` already provides you with commands to render your R notebook by taking into accounts the headers that are
-specified at the top of document. You can knit your notebook with the `Preview` button or by pressing `Ctrl+Shift+K` (OS
-X: `Cmd+Shift+K`).
+1. **Run a chunk** with `Shift+Enter` (or click the ▶ button on its left). To run every chunk in order, use
+   `Runtime > Run all`.
+2. **Save your work**: `File > Save a copy in Drive`. From then on the notebook is saved automatically in *your* Google
+   Drive every few seconds, and the browser tab shows its name instead of "Copy of ...". Do this **before** you start
+   answering, otherwise your work is lost when the session closes.
+3. **The setup chunk at the top of the notebook must be run first, once per session.** It clones the course repository,
+   installs the R packages and downloads the data. It takes a few minutes (longer the very first time) and prints a
+   summary of your environment at the end. If you restart the session (`Runtime > Restart session`), run it again.
+4. **The environment is temporary.** Everything you download or create outside your Google Drive disappears when the
+   session ends: keep your answers *in the notebook* (which is saved in Drive), and use
+   `File > Download > Download .ipynb` to hand in your work.
 
-*Pratical info*: A list of all the keyboard shortcuts for `Rstudio` is available
-[here](https://support.rstudio.com/hc/en-us/articles/200711853-Keyboard-Shortcuts).
+The notebook format follows R Markdown, which you can also edit and knit (`rmarkdown::render`) locally with RStudio if
+you prefer, but this is not required and not supported during the session.
 
-Here is an example of YAML headers for specifying the output format.
-
-```yaml
-title: Nineteen Years Later
-author: Harry Potter
-date: July 31, 2016
-output:
-  rmarkdown::html_document:
-    theme: lumen
-```
+*Practical info*: the [Colab keyboard shortcuts](https://research.google.com/colaboratory/shortcuts.html) are worth a
+quick look (`Ctrl+M B` adds a code cell, `Ctrl+M M` turns a cell into text).
 
 ## 2.2 Execute your first **chunks**
 
-Try executing the following chunk by clicking the `Run` button within the chunk or by placing your cursor inside it and
-pressing `Ctrl+Enter` from within `R Studio`.
+Try executing the chunk below with `Shift+Enter` or by clicking the ▶ button on its left.
 
 ```{r welcome}
 print("Welcome to 'Big Data et predictive models' lab session")
 ```
 
-In order to create a new chunk, open it with "\`\`\`{r}" and close it with "\`\`\`". Alternatively, press `Ctrl + Alt +
-I` (OS X:` Cmd + Option + I`) or the Add Chunk button in the tool bar of `R Studio`. Chunks rendering can by customized
+In order to create a new chunk, click `+ Code` in the toolbar (or press `Ctrl+M B`). Chunks rendering can be customized
 by specifying chunk options among the following
 
 - `include = FALSE` prevents code and results from appearing in the finished file. R Markdown still runs the code in the
@@ -137,9 +133,11 @@ Options can also be set from within the chunk using the syntax `knitr::opts_chun
 `knitr::opts_chunk$set(fig.width = 6, fig.height = 6)` will set the figure height and width. For more details about
 chunk options, see the online documentation [https://yihui.org/knitr/options/](https://yihui.org/knitr/options/).
 
-**INCLASS WORK**: Create an `R` chunk that displays a plot of the cosinus and sinus functions on $[-\pi, \pi]$
-without showing the code, with a caption, with a width and height of 8 and 4 respectively. The plot should additionally
-be centered.
+**INCLASS WORK**: Create an `R` chunk that displays a plot of the cosinus and sinus functions on $[-\pi, \pi]$.
+
+> Colab has no chunk options: the code of a cell is always shown and the figures are displayed inline at their default
+> size, so only the code matters here. The options above (`include`, `echo`, `fig.cap`, ...) are what you would use if you
+> knitted the document with R Markdown and knitr, which is optional.
 
 
 ```{r first code, eval=student_mode}

@@ -1,183 +1,135 @@
-# Bienvenue dans le dossier "TPs" du module UE 11: Cancer et génomique: des données NGS aux modèles prédictifs
+# TPs — UE 11 : Cancer et génomique, des données NGS aux modèles prédictifs
 
-## Galaxy TPs
+Deux environnements sont utilisés cette année :
 
-Pour suivre le TP "Galaxy", vous aurez besoin d'un navigateur web et d'un compte sur un serveur Galaxy public.
-- Créez-vous un compte sur <http://usegalaxy.eu>
+- **Galaxy** pour le TP de variants (navigateur uniquement),
+- **Google Colab** pour les TPs `R` (TP 1, TP 2 et les exercices `R_beginner`).
 
-Vous aurez également besoin de l'outil IGV qui permet de visualiser des données NGS alignées sur un génome. Cet outil
-peut être installé localement sur votre ordinateur (tous systèmes) ou utilisé en ligne. La version installée localement
-est plus réactive et agréable à utiliser.
-- IGV: <http://software.broadinstitute.org/software/igv/download>
+Tout se fait dans un navigateur : vous n'avez **rien à installer** sur votre ordinateur.
 
+## TP Galaxy
 
-## R TPs
+- Créez-vous un compte sur <http://usegalaxy.eu>.
+- Vous aurez aussi besoin d'IGV pour visualiser les alignements : <http://software.broadinstitute.org/software/igv/download>
+  (la version locale est plus réactive ; une version web existe aussi).
 
-Pour suivre les TPs `R`, vous devez avoir accès à une session `R` avec certaines libraires pré-installées. Pour cela, nous
-allons construire un environnement dédié au projet via la gestionnaire d'environnements
-[conda](https://docs.conda.io/en/latest/). En bref, `conda` vous permet d'isoler vos projets `R` et rend votre code
-facilement reproductible. Ce n'est pas la seule solution, `renv` est aussi pratique mais est limité au langage R alors
-que `conda` est bien plus général.
+## TPs R sur Google Colab (option recommandée)
 
-Pour les TPs 1 et 2, vous pouvez soit faire le TP en utilisant une session [posit cloud](https://posit.cloud) dont le
-lien vous a été communiqué par email (Option 1 et recommandée), soit suivre depuis votre ordinateur (Option 2).
+### 1. Ce qu'il vous faut
 
-Il est recommandé de faire le TP depuis la session cloud qui vous est proposée dont l'environnement a été préalablement
-testé. Si toutefois vous souhaitez suivre sans utiliser le cloud, assurez-vous d'avoir exécuté au préalable toutes les
-instructions d'installations détaillées ci-dessous. Vous pouvez tester votre installation en exécutant en entier une
-première fois les TPs 1 et 2 tels qu'ils vous sont fournis.
+- un **compte Google** (n'importe quelle adresse Gmail, ou votre compte universitaire si votre établissement utilise
+  Google Workspace) ;
+- un navigateur récent ;
+- si vous utilisez un compte Google Workspace universitaire : vérifiez que votre administrateur n'a pas désactivé
+  Colab (c'est un « service Google supplémentaire » qu'il peut bloquer). Dans le doute, utilisez une adresse Gmail
+  personnelle.
 
-## Option 1: Installation sur le cloud (recommandée)
+Aucun abonnement payant n'est nécessaire : l'offre gratuite de Colab suffit, y compris pour le noyau **R**.
 
-### 1.1 Découverte de R, Rstudio et du cloud.
+### 2. Ouvrir le notebook de la séance
 
-Pour les TPs, un lien vers un espace sur le cloud vous est directement fourni. Cliquez sur le lien, et connectez-vous.
-La première fois que vous cliquez sur le lien cloud qui vous est fourni, il vous sera demandé de vous authentifier. Si
-vous n'avez pas de compte vous pouvez vous connecter via votre adresse gmail ou votre compte github (recommandé) ou vous
-pouvez créer un compte en cliquant sur "Don't have an account? Sign Up".
-
-Une fois connecté, sélectionnez le projet "IFSBM-bigdata-2025-2026", le projet se déploie sur votre compte et vous ouvre
-une session RStudio placée dans une copie de ce projet (qui est lui-même une copie de ce répertoire github
-<https://github.com/gustaveroussy/IFSBM-bigdata>) contenant la matériel pour les TPs. Si vous quittez votre projet et
-vous vous reconnectez à nouveau sur [posit](https://posit.cloud/), **vous aurez deux projets "IFSBM-bigdata-2025-2026",
-l'un étant le template vide et l'autre étant votre copie propre. Faites attention à bien sélectionner votre propre copie
-lorsque vous reprenez votre travail.**
-
-
-### 1.2 Exercices R beginner
-
-Pour faire les exercices `R_beginner`, cliquez sur "TPs > R_beginner > Rbeginner-exercices-1-3.Rmd" dans l'aborescence
-en bas à droite depuis votre espace projet "IFSBM-bigdata-2025-2026" sur votre session cloud posit (cf 1.1
-au-dessus). Un fichier s'ouvre dans l'éditeur dans la partie centrale de votre écran. C'est un R markdown,
-l'équivalent R des fichiers notebook ".ipynb". Si vous ne connaissez pas du tout ce type de fichier, consultez la page
-<https://rmarkdown.rstudio.com/authoring_quick_tour.html>.
-
-Au-dessus du fichier, il y a un bouton "Knit". Cliquez sur ce bouton pour knit le document en entier une première fois.
-La première fois, RStudio vous demande d'installer une dépendence supplémentaire: cliquez sur "Ok". Après quelques
-instants d'exécution, le document rendu apparait au format html dans une nouvelle
-fenêtre. Si vous avez un popup blocker, une fenêtre intitulée "Popup blocked" apparait d'abord. Cliquez alors sur "Try
-Again" et la Rmarkdown rendu (en pdf ou html) apparait dans l'arborescence en bas à droite. C'est le résultat de votre
-travail !
-
-Vous pouvez ensuite remplir les "chunks" de code pour une à une et tester votre code en cliquant sur le bouton vert
-à droite de la "chunk" ou en utilisant un raccourci clavier.
-
-| Tâche | Raccourci Windows  | Raccourci macOS |
+| Séance | Notebook | Lien direct |
 |---|---|---|
-|Run current chunk |	Ctrl+Shift+Enter |	Command+Shift+Enter |
-|Run all chunks above   | Ctrl+Alt+P   | Command+Option+P |
-|Run current chunk |	Ctrl+Alt+C |	Command+Option+C |
+| Exercices R (pré-requis, à faire avant) | `R_beginner/Rbeginner-exercices-1-3.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb> |
+| TP 1 — classification supervisée | `R_TP1/src/TP1.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb> |
+| TP 2 — NMF, signatures, survie | `R_TP2/src/TP2.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb> |
+| Challenge Kaggle (modèle de base) | `kaggle/kaggle_starter.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/kaggle/kaggle_starter.ipynb> |
 
-### 1.3 Installation de conda et des dépendences pour les TPs
+Le lien ouvre le notebook en lecture seule dans Colab. Le noyau **R** est déjà indiqué dans le fichier ; si Colab
+propose du Python, choisissez `Runtime > Change runtime type > R`.
 
-Depuis RStudio, cliquez sur l'onglet `Terminal` puis exécutez les commandes
+### 3. Sauvegarder votre travail (à faire en premier)
 
-```
-Rscript TPs/envs_cloud/packages_install.R
-```
+1. `File > Save a copy in Drive`.
+2. Renommez la copie avec votre nom, par exemple `TP1_DUPONT_Marie.ipynb`.
+3. À partir de ce moment, Colab sauvegarde automatiquement toutes les quelques secondes **dans votre Google Drive**
+   (dossier `Colab Notebooks`). L'onglet du navigateur affiche le nom de votre copie : si vous lisez encore
+   « Copy of TP1.ipynb » ou « TP1.ipynb » sans mention de Drive, votre travail n'est pas sauvegardé.
 
-### 1.4 Tests des installations pour le TP
+> L'environnement de calcul est **temporaire** : tout ce qui n'est pas dans le notebook (fichiers téléchargés, objets R)
+> disparaît à la fin de la session. Vos réponses doivent donc être **dans les cellules du notebook**.
 
-Dans l'arborescence en bas à droite, naviguez jusqu'à `TPs > R_TP1 > src` pour le TP 1 ou
-`TPs > R_TP2 > src` pour le TP 2, et double-cliquez sur le fichier `.Rmd` pour l'ouvrir. Cliquez ensuite
-sur le bouton "Knit" pour knit le document en entier une première fois. La première fois, RStudio vous demande
-d'installer une dépendence supplémentaire: cliquez sur "Ok". Après quelques instants d'exécution, le document rendu
-apparait au format html dans une nouvelle fenêtre. Si vous avez un popup blocker, une fenêtre intitulée "Popup blocked"
-apparait d'abord. Cliquez alors sur "Try Again" et la Rmarkdown rendu apparait.
+### 4. Exécuter la cellule de préparation (une fois par session)
 
-Vous avez réussi, bravo!
+La première cellule de code installe l'environnement et télécharge les données. Exécutez-la (`Shift+Enter`) et
+attendez : **5 à 20 minutes** selon les packages à installer, avec beaucoup de texte qui défile. Elle se termine par un
+récapitulatif de votre environnement (`R version`, répertoire courant, liste des données, `Packages: x/y available`).
 
-## Option 2: Installation en local (bonnes connaissances requises)
+- Si la session redémarre (`Runtime > Restart session`, déconnexion, inactivité prolongée), **ré-exécutez-la**.
+- Une erreur `cannot open the connection` ou `object ... not found` plus loin dans le notebook signifie presque toujours
+  que cette cellule n'a pas été exécutée, ou qu'elle a échoué : relancez-la et vérifiez son récapitulatif.
 
-ATTENTION: l'installation en local nécessite de bonnes connaissances en utilisation d'un terminal de commande et de
-commandes de base telles que `git`, `cd`, `conda`. Si vous êtes déjà perdu, choisissez l'option "cloud".
+### 5. Travailler
 
-Si ce n'est pas déjà fait, faites une copie de ce répertoire sur votre ordinateur via la commande
+- `Shift+Enter` exécute la cellule courante et passe à la suivante ; le bouton ▶ à gauche d'une cellule fait la même
+  chose.
+- `Runtime > Run all` exécute tout dans l'ordre (à éviter avant d'avoir compris la cellule de préparation).
+- Les cellules marquées `INCLASS WORK` et les `QUESTION` sont à remplir : remplacez `# YOUR WORK HERE` par votre code,
+  et rédigez vos réponses dans les cellules de texte (double-clic pour éditer).
+- `Ctrl+M B` ajoute une cellule de code, `Ctrl+M M` transforme une cellule en texte.
 
-```
+### 6. Rendre votre travail
+
+Au choix, selon la consigne donnée en séance :
+
+- `File > Download > Download .ipynb` puis déposez le fichier sur l'espace de rendu habituel ;
+- ou partagez le notebook Drive en lecture (`Share > Anyone with the link > Viewer`) et envoyez le lien.
+
+**Ne rendez pas le lien du notebook d'origine** (celui de GitHub) : il ne contient pas vos réponses.
+
+## Challenge Kaggle
+
+La participation au challenge compte pour **50 % de la note** du module (cf section 6 du TP 1). Le
+notebook `kaggle/kaggle_starter.ipynb` construit une soumission valide en ~2 minutes (lasso multinomial
+sur les 735 gènes du Cancer Gene Census, précision ≈ 0,60 sur le jeu de test) : partez de là, puis
+améliorez. Il vérifie aussi le format du fichier avant l'envoi — un fichier mal formé est rejeté et
+consomme une soumission.
+
+Le lien d'invitation au challenge vous est communiqué en séance. Vous pouvez soumettre au maximum 5
+fois par jour ; ne réglez pas vos modèles sur le classement public (395 échantillons seulement),
+utilisez une validation croisée sur les données d'entraînement.
+
+## Où sont les fichiers ?
+
+| Élément | Où il vit | Qui le gère |
+|---|---|---|
+| Notebooks (questions, texte) | dépôt GitHub `gustaveroussy/IFSBM-bigdata` | l'enseignant |
+| Vos réponses | **votre** Google Drive, dossier `Colab Notebooks` | vous |
+| Code et fonctions utilitaires (`lib/`, `img/`) | clonés dans `/content/IFSBM-bigdata` à chaque session par la cellule de préparation | automatique |
+| Données des TPs (matrices, RDS, signatures) | dossier **public** Google Drive « data », téléchargé dans `TPs/R_TPx/data/` par la cellule de préparation | l'enseignant |
+
+Vous n'avez donc **pas** à monter votre Drive dans Colab, ni à copier les données à la main : la cellule de préparation
+s'en charge. Si un téléchargement échoue, elle affiche le lien du dossier Drive et la marche à suivre (téléchargement
+manuel + dépôt dans `TPs/R_TPx/data/` via le panneau `Files`).
+
+## Dépannage
+
+| Message | Cause | Solution |
+|---|---|---|
+| `cannot open the connection` / `object 'TcgaDataAll' not found` | cellule de préparation non exécutée ou échouée | relancer la première cellule, vérifier le récapitulatif |
+| installation très longue, `installation of package ... had non-zero exit status` | réseau ou miroir saturé | `Runtime > Restart session`, relancer la cellule de préparation |
+| session interrompue (« runtime disconnected ») | inactivité ou limite de l'offre gratuite | rouvrir le notebook : vos réponses sont dans Drive, relancer la préparation |
+| le noyau est Python | notebook ouvert par un autre lien | `Runtime > Change runtime type > R` |
+| quotas / GPU non disponible | offre gratuite, non garanti | sans importance pour ces TPs (calcul CPU uniquement) |
+
+## Option 2 : installation locale (pour utilisateurs avancés)
+
+ATTENTION : l'installation locale demande de savoir utiliser un terminal (`git`, `cd`, `conda`). Si ce n'est pas le cas,
+utilisez Colab.
+
+```bash
 git clone https://github.com/gustaveroussy/IFSBM-bigdata
+cd IFSBM-bigdata
+conda env create -f TPs/envs_local/r_tp.yaml        # ou r_tp_apple_silicon.yaml sur Mac M1/M2/M3
+conda activate r_tp
+bash TPs/envs_local/r_tp.sh                        # ou r_tp_apple_silicon.sh
 ```
 
-et placez-vous à l'intérieur du dossier `IFSBM-bigdata` depuis votre terminal de commandes.
+Les données se téléchargent comme dans Colab :
 
+```bash
+Rscript -e 'source("TPs/colab/colab_setup.R"); colab_setup("R_TP1", install = FALSE)'
+```
 
-### 2.1 Installation de conda
-
-Assurez d'avoir la commande `conda` installée sur votre ordinateur. La commande est disponible en téléchargeant
-[Anaconda](https://www.anaconda.com/products/individual) ou [Miniconda](https://docs.conda.io/en/latest/miniconda.html),
-qui est une version plus minimaliste (prends moins d'espace) de `conda`.
-
-Ouvrez un terminal et vérifier que la commande `conda` est bien disponible en faisant `which conda` (Mac, Linux) ou
-`where.exe conda` (Windows powershell).
-
-### 2.2 Installation de  l'environnement r_tp
-
-Pour installer les environnements nécessaires aux 2 TP,
-
-1. si vous êtes sur une architecture autre que macOS arm 64 (apple silicon chips), exécutez les commandes
-    ```
-    conda env create -f TPs/envs_local/r_tp.yaml
-    conda activate r_tp
-    bash TPs/envs_local/r_tp.sh
-    ```
-
-2. sinon, exécutez les commandes
-    ```
-    conda env create -f TPs/envs_local/r_tp_apple_silicon.yaml
-    conda activate r_tp
-    bash TPs/envs_local/r_tp_apple_silicon.sh
-    ```
-
-Ces commandes créent un environnement conda, `r_tp`,  qui servira  à l'exécution des TPs.
-
-### 2.3 Lancement de RStudio (ou autre IDE)
-
-Si vous n'avez pas d'IDE déjà installé, téléchargez et installez RStudio depuis [cette
-page](https://www.rstudio.com/products/rstudio/download/#download). Lorsque vous ouvrez RStudio, l'interpréteur
-`R` utilisé sera celui installé par défaut sur votre ordinateur. Pour avoir toutes les librairies nécessaires pour le TP
-1, vous devez configurer RStudio pour que l'interpréteur `R` utilisé soit celui de l'environnement `r_tp` créé
-ci-dessus.
-
-Pour configurer l'interpréteur `R` de RStudio, 3 solutions possibles:
-
-1.  Depuis le terminal de commande, activez l'environnement conda `r_tp` et lancez RStudio
-    ou votre IDE préféré avec la commande (exemple avec Mac)
-
-    ```
-    open -a RStudio
-    ```
-
-2. Depuis RStudio, allez dans Outils (Tools) > Options Générales (Global Options). Dans le menu Général (General),
-   remplacez le chemin par défaut par le chemin de la commande `R` de votre environnemnt `r_tp`. Par exemple,
-   `/usr/local/anaconda3/envs/r_tp/bin/R`.  Cette solution n'a pas été testée.
-
-3. Vous pouvez configurer les paramètres de de RStudio en exportant des variables d'environnement dans un
-   fichier `~/.profile`. Plus précisément, exécutez les commandes suivantes depuis votre terminal de commande
-
-    ```
-    echo "export RSTUDIO_WHICH_R=/path/to/r_tp/bin/R" > ~/.profile
-    echo "export R_LIBS_USER=/path/to/r_tp/lib/R/library" >> ~/.profile
-    echo "export R_LIBS_SITE=/path/to/r_tp/lib/R/library" >> ~/.profile
-    ```
-
-    où vous devez remplacer `/path/to` par le chemin correspondant sur votre ordinateur. Redémarrez ensuite votre
-    Rstudio. Cette solution a été partiellement testée. Des problèmes ont été rencontrés avec des versions récentes de
-    `Rstudio` (cf cet [issue sur github](https://github.com/rstudio/rstudio/issues/12508)). Une installation d'une
-    version de Rstudio datant d'avant 12/2022 peut-être nécessaire.
-
-    NOTE: cette solution ne fonctionne plus sur les versions de RStudio postérieures à Decembre 2022. Choissisez une
-    version antérieure ou reportez vous au ticket github ouvert sur le sujet
-    <https://github.com/rstudio/rstudio/issues/12508>.
-
-
-### 2.4 Tests installations
-
-Placez vous dans le dossier `TPs` en faisant `File > New Project >  Existing Directory > IFSBM-bigdata > TPs`.
-Ouvrez le fichier Rmarkdown de la séance à savoir `R_TP1/src/TP1.Rmd` ou `R_TP2/src/TP2.Rmd` et faites
-une première fois un knit du fichier (bouton `knit`) sur RStudio.
-
-## Utilisation des notebooks R
-
-Les *R notebooks* sont des documents R Markdown (*.Rmd*) avec des parties textuelles et des parties de code R
-(appelées *chunks*) qui peuvent être exécutées de manière indépendente et interactive. Une introduction à leur
-utilisation est incluse dans le premier TP (cf `R_TP1/src/TP1.Rmd`).
+Ouvrez ensuite `TPs/R_TP1/src/TP1.Rmd` dans RStudio et cliquez sur `Knit`, ou exécutez les cellules du `.ipynb` avec
+Jupyter si vous en avez un.

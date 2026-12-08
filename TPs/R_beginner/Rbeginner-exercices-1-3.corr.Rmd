@@ -190,14 +190,22 @@ dim(m12)
 ```
 
 ## Exercise 2.4
-Import the file "EMT_count_EMT_count_data.txt". Display all lines with all counts>=10. How many are there? Create a table containing all lines with sum of counts >=10 and write this table to a file "EMT_filtered.txt". 
+Import the file `data/EMT_count_data.txt`. Display all lines with all counts>=10. How many are there? Create a table containing all lines with sum of counts >=10 and write this table to a file "EMT_filtered.txt". 
 
 **Required Functions:**  read.table() with arguments "header = TRUE" and "row.names = 1", rowSums, write.table() with argument "quote=FALSE"
 
 ```{r eval=FALSE}
 
-mytable = read.table(file="mytable.txt", header=TRUE, row.names=1)
-mytable[rowSums(mytable)==0,]
+mytable = read.table(file="data/EMT_count_data.txt", header=TRUE, row.names=1)
+
+# all counts >= 10
+mytable_all10 = mytable[apply(mytable, 1, function(x) all(x >= 10)), ]
+mytable_all10
+nrow(mytable_all10)
+
+# sum of counts >= 10, written to disk
+mytable_sum10 = mytable[rowSums(mytable) >= 10, ]
+write.table(mytable_sum10, file="EMT_filtered.txt", quote=FALSE)
 
 ```
 

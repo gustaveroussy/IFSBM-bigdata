@@ -24,9 +24,16 @@ présentés dans ces vidéos:
 * [Cours 3](https://youtu.be/K_3BMjkVj7Y)
 
 
-Pour tester votre niveau et pour vous initier à travailler avec des fichiers R markdown (*.Rmd*), vous êtes invités
-à faire les exercices du TP `Rbeginner` disponible dans le chemin TPs > R_beginner > Rbeginner-exercices-1-3.Rmd. La
-correction vous est fournie dans le fichier Rbeginner-exercices-1-3.corr.Rmd.
+Pour tester votre niveau et pour vous initier à travailler avec des notebooks `R`, vous êtes invités à faire les
+exercices du TP `Rbeginner` :
+
+<https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb>
+
+### Environnement des TPs
+
+Les TPs `R` se font dans **Google Colab** (noyau R), dans un simple navigateur : aucun logiciel à installer, aucun
+abonnement payant. Les notebooks, la façon de sauvegarder votre travail dans votre Google Drive et le dépannage sont
+décrits dans [`TPs/README.md`](TPs/README.md).
 
 ### Objectif
 

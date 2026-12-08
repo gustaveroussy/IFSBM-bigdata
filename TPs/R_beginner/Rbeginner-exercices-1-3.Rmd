@@ -150,7 +150,7 @@ Concatenate matrices m1 and m2 into matriw m12. What are the dimensions (nb of l
 ```
 
 ## Exercise 2.4
-Import the file "EMT_count_EMT_count_data.txt". Display all lines with all counts>=10. How many are there? Create a table containing all lines with sum of counts >=10 and write this table to a file "EMT_filtered.txt". 
+Import the file `data/EMT_count_data.txt`. Display all lines with all counts>=10. How many are there? Create a table containing all lines with sum of counts >=10 and write this table to a file "EMT_filtered.txt". 
 **Required Functions:**  read.table() with arguments "header = TRUE" and "row.names = 1", rowSums, write.table() with argument "quote=FALSE"
 
 ```{r include=TRUE}

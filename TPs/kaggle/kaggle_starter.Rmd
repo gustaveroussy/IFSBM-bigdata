@@ -1,0 +1,145 @@
+---
+title: "IFSBM UE 11 — Kaggle challenge starter"
+subtitle: "Predict the tissue of origin of metastases from RNA-seq profiles."
+---
+
+# 1. The challenge
+
+**Goal:** predict the cancer type (33 classes) of a tumour from its bulk RNA-seq profile.
+
+- **Training data** — primary tumours from TCGA: `X_train_genes.csv.gz` (genes × samples, TPM),
+  `Y_train.csv` (labels), `X_train_metadata.csv.gz` (clinical features).
+- **Test data** — metastases, i.e. the cancer-of-unknown-primary situation: `X_test_genes.csv.gz`
+  (genes × samples, TPM), 790 samples with anonymised identifiers `RNA-IFSBM-xxxx`.
+- **Submission** — `Sample_Id,Cancer_Type`, one line per test sample, exactly as in
+  `sample_submission.csv`.
+- **Metric** — **accuracy** (fraction of correctly predicted tissues). Half of the test set is used
+  for the public leaderboard, half for the private one, so a high public score on a lucky split does
+  not guarantee a good final ranking.
+
+The scientific difficulty is the **domain shift**: the model is trained on primaries and tested on
+metastases. A gene that marks breast tissue in a primary may be silent in a breast metastasis that
+colonised the lung, and the metastatic site imprints its own expression program.
+
+# 2. What this notebook does
+
+It builds the minimal **valid submission** — a multinomial lasso on the 735 Cancer Gene Census genes,
+which you already know from TP 1 — so that you have a working pipeline and a baseline score to beat.
+It takes about 2 minutes once the setup cell above has run.
+
+Everything here can be replaced by your own approach; only the format of `submission.csv` matters.
+
+# 3. Load the training data
+
+`tcga_tpm_cgc_genes.rds` is the TCGA expression matrix restricted to the CGC genes (735 genes,
+9,408 primary tumours, 33 types), the same object you used in TP 1.
+
+```{r load train}
+suppressPackageStartupMessages(library(glmnet))
+suppressPackageStartupMessages(library(data.table))
+
+tcga <- readRDS("../data/tcga_tpm_cgc_genes.rds")
+
+X_train <- t(tcga$EXP)                       # samples x genes
+y_train <- tcga$CLINIC$Project_TCGA          # cancer type, one label per sample
+
+cat("training matrix:", nrow(X_train), "samples x", ncol(X_train), "genes\n")
+cat("classes:", length(unique(y_train)), "\n")
+print(head(sort(table(y_train), decreasing = TRUE), 5))
+```
+
+# 4. Load and align the test data
+
+Two precautions that cost most of the lost points in this kind of challenge:
+
+1. the test matrix is **genes in rows**, samples in columns (the opposite of `X_train`);
+2. the gene order must be **identical** to the training matrix, otherwise the model silently predicts
+   from permuted features.
+
+```{r load test}
+test <- fread("../data/X_test_genes.csv.gz")
+test[, gene_name := as.character(gene_name)]
+test <- test[!duplicated(gene_name)]
+
+stopifnot(all(colnames(X_train) %in% test$gene_name))
+
+X_test <- as.matrix(test[, -1])
+rownames(X_test) <- test$gene_name
+X_test <- t(X_test[colnames(X_train), , drop = FALSE])   # same genes, same order
+cat("test matrix:", nrow(X_test), "samples x", ncol(X_test), "genes\n")
+cat("missing values:", sum(is.na(X_test)), "\n")
+```
+
+# 5. Normalise and fit
+
+TPM values span five orders of magnitude and are heavily skewed: the log2 transform is what makes a
+linear model behave. `glmnet` with `family = "multinomial"` fits one lasso logistic regression per
+class, with a shared penalty.
+
+```{r fit baseline}
+X_train_log <- log2(X_train + 1)
+X_test_log  <- log2(X_test + 1)
+
+set.seed(1)
+fit <- glmnet(x = X_train_log, y = y_train, family = "multinomial", alpha = 1)
+cat("lambda path:", length(fit$lambda), "values from", signif(max(fit$lambda), 3),
+    "to", signif(min(fit$lambda), 3), "\n")
+```
+
+# 6. Predict and write the submission
+
+```{r predict}
+pred <- as.character(predict(fit, newx = X_test_log, s = min(fit$lambda), type = "class"))
+
+submission <- data.frame(Sample_Id = rownames(X_test_log), Cancer_Type = pred)
+write.csv(submission, "submission.csv", row.names = FALSE, quote = FALSE)
+cat("written submission.csv with", nrow(submission), "rows\n")
+print(head(submission))
+```
+
+# 7. Check the submission before uploading
+
+A malformed file is rejected by Kaggle and costs you a submission slot. This cell checks the four
+things that actually break: the sample identifiers, their order/completeness, the label vocabulary and
+missing values.
+
+```{r check submission}
+ref <- read.csv("../data/sample_submission.csv")
+
+stopifnot(identical(colnames(submission), colnames(ref)))
+stopifnot(setequal(submission$Sample_Id, ref$Sample_Id))
+stopifnot(!anyNA(submission$Cancer_Type))
+stopifnot(all(submission$Cancer_Type %in% y_train))
+
+submission <- submission[match(ref$Sample_Id, submission$Sample_Id), ]
+write.csv(submission, "submission.csv", row.names = FALSE, quote = FALSE)
+
+cat("OK:", nrow(submission), "samples,", length(unique(submission$Cancer_Type)),
+    "distinct predicted types\n")
+```
+
+Upload `submission.csv` on the competition page (`Submit Predictions`).
+
+# 8. Where to go from here
+
+The baseline uses 735 genes chosen by prior knowledge. The full training matrix
+(`X_train_genes.csv.gz`, 56,609 genes) is available in the same Drive folder if you want to use all
+of them — be careful, it is 2.5 GB compressed and needs roughly 8 GB of RAM once loaded.
+
+Ideas that separate a good from a mediocre submission, in rough order of expected payoff:
+
+- **Feature selection**: variance filter, univariate tests (F-test / ANOVA per gene), recursive
+  feature elimination, or a signature from the literature.
+- **Dimensionality reduction**: PCA or NMF on the combined train+test matrix, then a classifier on the
+  components — cheap and often robust to the primary → metastasis shift.
+- **Another model family**: random forest, gradient boosting, k-nearest neighbours on correlation
+  distance, linear SVM; compare on a held-out slice of the training data, not on the public
+  leaderboard.
+- **Calibration and priors**: the test set is not balanced across tissues; a model that predicts the
+  most frequent classes everywhere can look decent on accuracy, so always report the confusion matrix.
+- **Domain adaptation**: standardise each sample (e.g. rank or quantile normalisation within sample)
+  so that the primary/metastasis difference in overall expression level does not dominate.
+
+**Do not tune on the public leaderboard.** With 395 samples in the public half, a 1-point accuracy
+difference is about 4 samples — well within noise. Use a proper cross-validation on the training data,
+and submit a handful of genuinely different models.

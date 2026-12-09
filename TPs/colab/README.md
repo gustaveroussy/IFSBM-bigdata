@@ -49,6 +49,11 @@ TensorFlow backend, which is a separate (heavy) Colab setup.
 
 - YAML header dropped, title/subtitle reused in the intro cell; a bootstrap cell is
   prepended.
+- Layout exception: `TP1`/`TP2` keep their notebooks in `<TP>/src/`, `R_beginner`
+  directly in `<TP>/`. `colab_setup()` uses `<TP>/src` when it exists and `<TP>/`
+  otherwise, and `colab_status()` derives the same directory from `getwd()`.
+- Package requirements are per TP (`.colab_tp_pkgs`): 23 packages for TP1/TP2, 5 for
+  `R_beginner` (all preinstalled in Colab, so its setup cell is nearly instant).
 - `include=FALSE` chunks are dropped.
 - **student** notebook: chunks tagged `eval=complete_mode` (the answers) are dropped;
   `eval=student_mode` chunks are kept (they contain the scaffolding, with

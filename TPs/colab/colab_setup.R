@@ -58,6 +58,13 @@
 .colab_bioc <- c("maftools", "BSgenome", "BSgenome.Hsapiens.UCSC.hg19",
                  "MutationalPatterns", "GenomicDataCommons")
 
+## Per-TP package requirements: R_beginner needs 5 packages, not 23.
+.colab_tp_pkgs <- list(
+  R_TP1 = c(.colab_cran, .colab_bioc),
+  R_TP2 = c(.colab_cran, .colab_bioc),
+  R_beginner = c("dplyr", "knitr", "rmarkdown", "tidyr", "tibble")
+)
+
 ## ---------------------------------------------------------------------------
 ## Internals
 ## ---------------------------------------------------------------------------
@@ -207,15 +214,13 @@ colab_setup <- function(tp = c("R_TP1", "R_TP2", "R_beginner"),
   colab_clone_repo(refresh = refresh)
 
   tp_dir   <- file.path(.colab_root, "TPs", tp)
+  ## TP1/TP2 keep their notebooks in <TP>/src, R_beginner directly in <TP>/
   src_dir  <- file.path(tp_dir, "src")
+  if (!dir.exists(src_dir)) src_dir <- tp_dir
   data_dir <- file.path(tp_dir, "data")
-  if (!dir.exists(src_dir)) stop("Directory not found: ", src_dir)
+  if (!dir.exists(tp_dir)) stop("Directory not found: ", tp_dir)
 
-  if (install && tp != "R_beginner") {
-    colab_install_packages()
-  } else if (install) {
-    colab_install_packages(c("dplyr", "knitr", "rmarkdown", "tidyr", "tibble"))
-  }
+  if (install) colab_install_packages(.colab_tp_pkgs[[tp]])
 
   colab_download(.colab_tp_data[[tp]], data_dir)
 
@@ -229,11 +234,13 @@ colab_setup <- function(tp = c("R_TP1", "R_TP2", "R_beginner"),
 ## Ends with "status: READY" (or lists what is missing) so that a Colab test
 ## has an objective pass/fail line.
 colab_status <- function(tp = NULL) {
-  if (is.null(tp)) tp <- basename(dirname(getwd()))   # .../TPs/R_TP1/src -> R_TP1
+  ## cwd is <TP>/src for TP1/TP2 and <TP>/ for R_beginner
+  tp_dir <- if (basename(getwd()) == "src") dirname(getwd()) else getwd()
+  if (is.null(tp)) tp <- basename(tp_dir)
   .colab_msg("R %s | %s | %s", getRversion(), R.version$platform, R.version$nickname)
   .colab_msg("Working directory: %s", getwd())
 
-  data_dir <- normalizePath(file.path(getwd(), "..", "data"), mustWork = FALSE)
+  data_dir <- normalizePath(file.path(tp_dir, "data"), mustWork = FALSE)
   data_ok <- dir.exists(data_dir)
   if (data_ok) {
     .colab_msg("Data (%s):", data_dir)
@@ -249,10 +256,12 @@ colab_status <- function(tp = NULL) {
   missing <- if (data_ok) setdiff(expected, list.files(data_dir)) else expected
   if (length(missing)) .colab_msg("Data missing for %s: %s", tp, paste(missing, collapse = ", "))
 
-  pkgs <- c(.colab_cran, .colab_bioc)
+  pkgs <- .colab_tp_pkgs[[tp]]
+  if (is.null(pkgs)) pkgs <- .colab_cran
   have <- vapply(pkgs, function(p) requireNamespace(p, quietly = TRUE), logical(1))
   .colab_msg("Packages: %d/%d available%s", sum(have), length(have),
              if (all(have)) "" else paste0(" (missing: ", paste(pkgs[!have], collapse = ", "), ")"))
+  .colab_msg("CRAN repository: %s", .colab_repos()[["CRAN"]])
 
   ok <- all(have) && length(missing) == 0L
   if (ok) {

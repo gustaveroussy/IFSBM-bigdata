@@ -226,18 +226,39 @@ colab_setup <- function(tp = c("R_TP1", "R_TP2", "R_beginner"),
 }
 
 ## Smoke test: prints what the TP needs and whether it is ready.
-colab_status <- function(tp = getwd()) {
+## Ends with "status: READY" (or lists what is missing) so that a Colab test
+## has an objective pass/fail line.
+colab_status <- function(tp = NULL) {
+  if (is.null(tp)) tp <- basename(dirname(getwd()))   # .../TPs/R_TP1/src -> R_TP1
   .colab_msg("R %s | %s | %s", getRversion(), R.version$platform, R.version$nickname)
   .colab_msg("Working directory: %s", getwd())
+
   data_dir <- normalizePath(file.path(getwd(), "..", "data"), mustWork = FALSE)
-  if (dir.exists(data_dir)) {
-    fs <- list.files(data_dir, full.names = FALSE)
+  data_ok <- dir.exists(data_dir)
+  if (data_ok) {
     .colab_msg("Data (%s):", data_dir)
-    for (f in fs) .colab_msg("  %-45s %s", f, format(file.size(file.path(data_dir, f)), big.mark = " "))
+    for (f in list.files(data_dir)) {
+      .colab_msg("  %-45s %s", f, format(file.size(file.path(data_dir, f)), big.mark = " "))
+    }
+  } else {
+    .colab_msg("Data: directory %s not found", data_dir)
   }
+
+  expected <- .colab_tp_data[[tp]]
+  if (is.null(expected)) expected <- character(0)
+  missing <- if (data_ok) setdiff(expected, list.files(data_dir)) else expected
+  if (length(missing)) .colab_msg("Data missing for %s: %s", tp, paste(missing, collapse = ", "))
+
   pkgs <- c(.colab_cran, .colab_bioc)
   have <- vapply(pkgs, function(p) requireNamespace(p, quietly = TRUE), logical(1))
   .colab_msg("Packages: %d/%d available%s", sum(have), length(have),
              if (all(have)) "" else paste0(" (missing: ", paste(pkgs[!have], collapse = ", "), ")"))
-  invisible(all(have))
+
+  ok <- all(have) && length(missing) == 0L
+  if (ok) {
+    .colab_msg("status: READY")
+  } else {
+    .colab_msg("status: INCOMPLETE -- re-run colab_setup(\"%s\")", tp)
+  }
+  invisible(ok)
 }

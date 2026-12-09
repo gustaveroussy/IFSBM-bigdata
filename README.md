@@ -1,13 +1,13 @@
 # IFSBM-bigdata
 
-**Dates** 15-17 décembre 2025.
+**Dates** 14-16 décembre 2026.
 
 **Lieu** Bat B2M, Gustave Roussy
 
 **Responsables** Pr. Daniel GAUTHERET (Univ. Paris-Saclay, I2BC), MD. PhD. Julien
 VIBERT (Gustave Roussy), PhD. Yoann Pradat
 
-**Intervenants** PhD. Aaron MAMANN (CentraleSupélec), PhD. Yoann PRADAT (Gustave Roussy)
+**Intervenants** PhD. Vincent Fourmigue (CentraleSupélec), PhD. Yoann PRADAT (Gustave Roussy)
 
 ## UE 11 - Cancer et génomique: des données NGS aux modèles prédictifs
 
@@ -47,4 +47,4 @@ applications de ces méthodes sur des données publiques.
 ### Déroulé
 
 Le programme de cette UE est maintenu à jour sur la feuille Google suivante
-<https://docs.google.com/spreadsheets/d/1_MYl89ELeaxv71p0xBBzO2ADFDq3lzpG9aa3Lrf_Dwk>
+<https://docs.google.com/spreadsheets/d/1NCRVCjlcphKGYo5vnbGMf3-QqE0aaw0Jy8jyobVKOZM>

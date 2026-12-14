@@ -1,135 +1,74 @@
-# TPs — UE 11 : Cancer et génomique, des données NGS aux modèles prédictifs
+# TPs — UE 11: cancer genomics and predictive modelling
 
-Deux environnements sont utilisés cette année :
+## Choose the practical
 
-- **Galaxy** pour le TP de variants (navigateur uniquement),
-- **Google Colab** pour les TPs `R` (TP 1, TP 2 et les exercices `R_beginner`).
-
-Tout se fait dans un navigateur : vous n'avez **rien à installer** sur votre ordinateur.
-
-## TP Galaxy
-
-- Créez-vous un compte sur <http://usegalaxy.eu>.
-- Vous aurez aussi besoin d'IGV pour visualiser les alignements : <http://software.broadinstitute.org/software/igv/download>
-  (la version locale est plus réactive ; une version web existe aussi).
-
-## TPs R sur Google Colab (option recommandée)
-
-### 1. Ce qu'il vous faut
-
-- un **compte Google** (n'importe quelle adresse Gmail, ou votre compte universitaire si votre établissement utilise
-  Google Workspace) ;
-- un navigateur récent ;
-- si vous utilisez un compte Google Workspace universitaire : vérifiez que votre administrateur n'a pas désactivé
-  Colab (c'est un « service Google supplémentaire » qu'il peut bloquer). Dans le doute, utilisez une adresse Gmail
-  personnelle.
-
-Aucun abonnement payant n'est nécessaire : l'offre gratuite de Colab suffit, y compris pour le noyau **R**.
-
-### 2. Ouvrir le notebook de la séance
-
-| Séance | Notebook | Lien direct |
+| Practical | Notebook or instructions | Open in Colab |
 |---|---|---|
-| Exercices R (pré-requis, à faire avant) | `R_beginner/Rbeginner-exercices-1-3.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb> |
-| TP 1 — classification supervisée | `R_TP1/src/TP1.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb> |
-| TP 2 — NMF, signatures, survie | `R_TP2/src/TP2.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb> |
-| Challenge Kaggle (modèle de base) | `kaggle/kaggle_starter.ipynb` | <https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/kaggle/kaggle_starter.ipynb> |
+| R prerequisites | `R_beginner/Rbeginner-exercices-1-3.ipynb` | [R beginner](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb) |
+| **TP1: transcriptomics, regression and classification** | `R_TP1/src/TP1.ipynb` — includes the Kaggle starter exercise | [New TP1](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb) |
+| TP2: NMF, mutational signatures and survival | `R_TP2/src/TP2.ipynb` | [TP2](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb) |
+| Galaxy variant practical | `TP1_Galaxy/README.txt` and `TP1_Galaxy/IFSBM-TP-variants.pdf` | Use [Galaxy Europe](https://usegalaxy.eu/) |
 
-Le lien ouvre le notebook en lecture seule dans Colab. Le noyau **R** est déjà indiqué dans le fichier ; si Colab
-propose du Python, choisissez `Runtime > Change runtime type > R`.
+The R-beginner, TP2 and Galaxy materials remain available. The old TP1 R Markdown,
+old large TP1 data cache and separate `kaggle/kaggle_starter` were superseded by
+the compact TP1 student edition; their workflow should no longer be followed.
 
-### 3. Sauvegarder votre travail (à faire en premier)
+## New TP1: start here
 
-1. `File > Save a copy in Drive`.
-2. Renommez la copie avec votre nom, par exemple `TP1_DUPONT_Marie.ipynb`.
-3. À partir de ce moment, Colab sauvegarde automatiquement toutes les quelques secondes **dans votre Google Drive**
-   (dossier `Colab Notebooks`). L'onglet du navigateur affiche le nom de votre copie : si vous lisez encore
-   « Copy of TP1.ipynb » ou « TP1.ipynb » sans mention de Drive, votre travail n'est pas sauvegardé.
+Read [R_TP1/README.md](R_TP1/README.md) for the full instructions.
 
-> L'environnement de calcul est **temporaire** : tout ce qui n'est pas dans le notebook (fichiers téléchargés, objets R)
-> disparaît à la fin de la session. Vos réponses doivent donc être **dans les cellules du notebook**.
+1. Open TP1 in Colab with an **R runtime**; no GPU is needed.
+2. Select **File > Save a copy in Drive** and include your name in the filename.
+3. Run the first code cell and wait for **`status: READY`**. It downloads the
+   compact bundle and installs missing `glmnet`, `ranger` and `jsonlite` packages.
+4. Work through the ten exercises in order. Fill the marked arguments before
+   running later cells that depend on your models. The notebook has no exercise
+   corrections and no saved results. Do not use Run all on an unfinished copy.
 
-### 4. Exécuter la cellule de préparation (une fois par session)
+For an **unpublished local edition**, upload `R_TP1/src/TP1.ipynb` to Colab,
+then upload the matching `R_TP1/TP1_colab_bundle.zip` through the Files pane before
+running setup. GitHub links cannot show local changes before they are pushed.
+A live Colab cold-start installation time has not been measured.
 
-La première cellule de code installe l'environnement et télécharge les données. Exécutez-la (`Shift+Enter`) et
-attendez : **5 à 20 minutes** selon les packages à installer, avec beaucoup de texte qui défile. Elle se termine par un
-récapitulatif de votre environnement (`R version`, répertoire courant, liste des données, `Packages: x/y available`).
+### Kaggle / report
 
-- Si la session redémarre (`Runtime > Restart session`, déconnexion, inactivité prolongée), **ré-exécutez-la**.
-- Une erreur `cannot open the connection` ou `object ... not found` plus loin dans le notebook signifie presque toujours
-  que cette cellule n'a pas été exécutée, ou qu'elle a échoué : relancez-la et vérifiez son récapitulatif.
+The challenge starts in TP1's final section. Generate a valid prediction CSV and
+submit it manually using the competition information provided in class. Follow
+the notebook's Homework and assessment section: submit a **rendered HTML or PDF
+report**, name your exact Kaggle username, put an approach-summary table first,
+and compare at least two model families and one feature-selection/engineering
+strategy. Declare AI assistance and what you checked yourself. Code accompanies
+the report; a bare notebook is not the assessed document. Kaggle participation is
+50% of the module grade, mostly the report; rank contributes only a small fraction.
 
-### 5. Travailler
+## R beginner and TP2
 
-- `Shift+Enter` exécute la cellule courante et passe à la suivante ; le bouton ▶ à gauche d'une cellule fait la même
-  chose.
-- `Runtime > Run all` exécute tout dans l'ordre (à éviter avant d'avoir compris la cellule de préparation).
-- Les cellules marquées `INCLASS WORK` et les `QUESTION` sont à remplir : remplacez `# YOUR WORK HERE` par votre code,
-  et rédigez vos réponses dans les cellules de texte (double-clic pour éditer).
-- `Ctrl+M B` ajoute une cellule de code, `Ctrl+M M` transforme une cellule en texte.
+These retained notebooks use the shared `colab/colab_setup.R` bootstrap. Select an
+R runtime, save a copy in Drive, run their preparation cell and wait for
+**`status: READY`**. Their data are downloaded from the public course Drive folder;
+you do not mount your personal Drive. TP2 still needs the larger
+CRAN/Bioconductor environment, so its cold setup can take substantially longer
+than the compact TP1 setup. Do not run dependent cells while installation is pending.
 
-### 6. Rendre votre travail
+The runtime is temporary: after a restart, rerun setup and your code in order.
+Your saved Drive notebook persists; downloaded data and R objects do not.
+Use a personal Google account if institutional Workspace policy blocks Colab.
 
-Au choix, selon la consigne donnée en séance :
+## Galaxy
 
-- `File > Download > Download .ipynb` puis déposez le fichier sur l'espace de rendu habituel ;
-- ou partagez le notebook Drive en lecture (`Share > Anyone with the link > Viewer`) et envoyez le lien.
+Create an account at <https://usegalaxy.eu/> and follow the retained PDF. IGV is
+available at <https://software.broadinstitute.org/software/igv/download>.
 
-**Ne rendez pas le lien du notebook d'origine** (celui de GitHub) : il ne contient pas vos réponses.
+## Files and troubleshooting
 
-## Challenge Kaggle
+- Your answers belong in your own saved notebook, not the read-only GitHub original.
+- New TP1's data and helpers are in its compact zip; TP2 retains `lib/`, `img/`,
+  local/cloud environment definitions and its existing data workflow.
+- A missing-object error after a scaffold often means the exercise has not been
+  completed. A missing-file or package error during setup must be resolved first.
+- See [colab/README.md](colab/README.md) for teacher checks and build conventions.
 
-La participation au challenge compte pour **50 % de la note** du module (cf section 6 du TP 1). Le
-notebook `kaggle/kaggle_starter.ipynb` construit une soumission valide en ~2 minutes (lasso multinomial
-sur les 735 gènes du Cancer Gene Census, précision ≈ 0,60 sur le jeu de test) : partez de là, puis
-améliorez. Il vérifie aussi le format du fichier avant l'envoi — un fichier mal formé est rejeté et
-consomme une soumission.
-
-Le lien d'invitation au challenge vous est communiqué en séance. Vous pouvez soumettre au maximum 5
-fois par jour ; ne réglez pas vos modèles sur le classement public (395 échantillons seulement),
-utilisez une validation croisée sur les données d'entraînement.
-
-## Où sont les fichiers ?
-
-| Élément | Où il vit | Qui le gère |
-|---|---|---|
-| Notebooks (questions, texte) | dépôt GitHub `gustaveroussy/IFSBM-bigdata` | l'enseignant |
-| Vos réponses | **votre** Google Drive, dossier `Colab Notebooks` | vous |
-| Code et fonctions utilitaires (`lib/`, `img/`) | clonés dans `/content/IFSBM-bigdata` à chaque session par la cellule de préparation | automatique |
-| Données des TPs (matrices, RDS, signatures) | dossier **public** Google Drive « data », téléchargé dans `TPs/R_TPx/data/` par la cellule de préparation | l'enseignant |
-
-Vous n'avez donc **pas** à monter votre Drive dans Colab, ni à copier les données à la main : la cellule de préparation
-s'en charge. Si un téléchargement échoue, elle affiche le lien du dossier Drive et la marche à suivre (téléchargement
-manuel + dépôt dans `TPs/R_TPx/data/` via le panneau `Files`).
-
-## Dépannage
-
-| Message | Cause | Solution |
-|---|---|---|
-| `cannot open the connection` / `object 'TcgaDataAll' not found` | cellule de préparation non exécutée ou échouée | relancer la première cellule, vérifier le récapitulatif |
-| installation très longue, `installation of package ... had non-zero exit status` | réseau ou miroir saturé | `Runtime > Restart session`, relancer la cellule de préparation |
-| session interrompue (« runtime disconnected ») | inactivité ou limite de l'offre gratuite | rouvrir le notebook : vos réponses sont dans Drive, relancer la préparation |
-| le noyau est Python | notebook ouvert par un autre lien | `Runtime > Change runtime type > R` |
-| quotas / GPU non disponible | offre gratuite, non garanti | sans importance pour ces TPs (calcul CPU uniquement) |
-
-## Option 2 : installation locale (pour utilisateurs avancés)
-
-ATTENTION : l'installation locale demande de savoir utiliser un terminal (`git`, `cd`, `conda`). Si ce n'est pas le cas,
-utilisez Colab.
-
-```bash
-git clone https://github.com/gustaveroussy/IFSBM-bigdata
-cd IFSBM-bigdata
-conda env create -f TPs/envs_local/r_tp.yaml        # ou r_tp_apple_silicon.yaml sur Mac M1/M2/M3
-conda activate r_tp
-bash TPs/envs_local/r_tp.sh                        # ou r_tp_apple_silicon.sh
-```
-
-Les données se téléchargent comme dans Colab :
-
-```bash
-Rscript -e 'source("TPs/colab/colab_setup.R"); colab_setup("R_TP1", install = FALSE)'
-```
-
-Ouvrez ensuite `TPs/R_TP1/src/TP1.Rmd` dans RStudio et cliquez sur `Knit`, ou exécutez les cellules du `.ipynb` avec
-Jupyter si vous en avez un.
+For advanced local use, the retained environment definitions are under
+`envs_local/`. The compact TP1 requires R with glmnet, ranger, jsonlite and an
+IRkernel-compatible notebook frontend; its setup can use the zip in the parent
+folder when opened from `R_TP1/src/`.

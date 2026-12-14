@@ -27,22 +27,32 @@
   "colors_cancer_type.csv"                           = "1j9KhxBkWZK1UlYh2YebbOOouw8-YLeJy",
   "colors_oncoplot.csv"                              = "1aJtV8qnpYLOBaSmZYQ6gLHlsHbzAxWq-",
   "lihc_mut_exp.RDS"                                 = "1MqJzQXDiuPe8QyNkSvaPtM-WrM6VvQH1",
-  "tcga_tpm_cgc_genes.rds"                           = "15XcJAYgQuzAVv4Y4FeNGKywDsyhFMZru",
-  "X_test_genes.csv.gz"                              = "1fWVF1W9nNrWzXbQ_xAzsYr4wrZC59kep",
-  "X_train_genes.csv.gz"                             = "1z92lGLj-DliON5Swj4YDnEmSVQ9X45oa",
   "X_train_metadata.csv.gz"                          = "1swKIhuIHEWIGewmDdClYzp_CYyUAfPol",
-  "X_test_metadata.csv.gz"                           = "1BAQU9GtsvKT1x9nSIPh1r9JCjHpbPLP6",
-  "Y_train.csv"                                      = "1N7bgccr71c3N1kOl-F-FCwAr9ixwFigu",
-  "sample_submission.csv"                            = "1nk6ERgM8XebD7hbvF9GzrFpT3z0IHYxH",
   "signatures_cosmic_sbs_96_v3.4_grch38.tsv"         = "17nYPlpB6z_Ly211kk38dYTdBtF6Xgnqy",
   "aetiologies_and_colors_cosmic_sbs_96_v3.4.tsv"    = "1k79eswi5tdhKGsFzZ8mBDDhbi_m-HxjK",
   "summary_activity_cancer_type.tsv"                 = "18-p6xFxdLI85gKwTgDY_rS86UOJeasUm"
 )
 
-## Datasets each TP needs, downloaded into <TP>/data/
+## R_TP1 now ships a compact, self-contained bundle instead of the old Drive
+## datasets. It unpacks into <TP>/src/TP1_colab/ and is checked relative to
+## the TP src/ directory.
+.colab_tp1_dir <- "TP1_colab"
+.colab_tp1_files <- c(
+  "TP1_colab/utils.R",
+  "TP1_colab/data/expression.csv.gz",
+  "TP1_colab/data/metadata.csv",
+  "TP1_colab/data/genes.csv",
+  "TP1_colab/data/split.csv",
+  "TP1_colab/kaggle/expression_train.csv.gz",
+  "TP1_colab/kaggle/expression_test.csv.gz",
+  "TP1_colab/kaggle/labels.csv",
+  "TP1_colab/kaggle/sample_submission.csv"
+)
+
+## Datasets each TP needs, downloaded into <TP>/data/ (legacy TPs) or checked
+## relative to <TP>/src/ (R_TP1 compact bundle).
 .colab_tp_data <- list(
-  R_TP1 = c("CancerGeneCensusCOSMIC_20240117.csv", "colors_cancer_type.csv",
-            "tcga_tpm_cgc_genes.rds", "X_test_genes.csv.gz", "sample_submission.csv"),
+  R_TP1 = .colab_tp1_files,
   R_TP2 = c("CancerGeneCensusCOSMIC_20240117.csv", "colors_cancer_type.csv",
             "colors_oncoplot.csv", "lihc_mut_exp.RDS",
             "X_train_metadata.csv.gz", "summary_activity_cancer_type.tsv",
@@ -51,16 +61,17 @@
   R_beginner = character(0)
 )
 
-## Packages needed for TP1/TP2 (superset of TPs/envs_cloud/packages_install.R)
+## Legacy TP2 packages (superset of TPs/envs_cloud/packages_install.R)
 .colab_cran <- c("rmarkdown", "RColorBrewer", "glmnet", "dplyr", "tidyr", "tibble",
                  "yarrr", "knitr", "randomForest", "ICAMS", "googledrive", "gtools",
                  "patchwork", "DT", "kableExtra", "ggplot2", "survival", "htmltools")
 .colab_bioc <- c("maftools", "BSgenome", "BSgenome.Hsapiens.UCSC.hg19",
                  "MutationalPatterns", "GenomicDataCommons")
 
-## Per-TP package requirements: R_beginner needs 5 packages, not 23.
+## Per-TP package requirements: R_TP1 only needs the compact CRAN stack,
+## R_beginner needs 5 packages, R_TP2 keeps the legacy superset.
 .colab_tp_pkgs <- list(
-  R_TP1 = c(.colab_cran, .colab_bioc),
+  R_TP1 = c("glmnet", "ranger", "jsonlite"),
   R_TP2 = c(.colab_cran, .colab_bioc),
   R_beginner = c("dplyr", "knitr", "rmarkdown", "tidyr", "tibble")
 )
@@ -203,6 +214,57 @@ colab_install_packages <- function(packages = c(.colab_cran, .colab_bioc)) {
 }
 
 ## ---------------------------------------------------------------------------
+## R_TP1 compact bundle (no Drive downloads, no Bioconductor installs)
+## ---------------------------------------------------------------------------
+
+.colab_tp1_missing <- function(src_dir) {
+  .colab_tp1_files[!file.exists(file.path(src_dir, .colab_tp1_files))]
+}
+
+.colab_setup_tp1 <- function(tp_dir, src_dir, install, t0) {
+  bundle <- file.path(tp_dir, "TP1_colab_bundle.zip")
+  utils_file <- file.path(src_dir, .colab_tp1_dir, "utils.R")
+
+  setwd(src_dir)
+
+  if (file.exists(bundle)) {
+    .colab_msg("Unpacking TP1 compact bundle %s ...", bundle)
+    ok <- tryCatch({
+      utils::unzip(bundle, exdir = src_dir)
+      TRUE
+    }, error = function(e) {
+      .colab_msg("Could not unpack %s: %s", bundle, conditionMessage(e))
+      FALSE
+    })
+    if (!ok) stop("Could not unpack TP1 bundle: ", bundle)
+  } else if (!file.exists(utils_file)) {
+    stop("Missing TP1 bundle (", bundle, ") and no unpacked TP1_colab/utils.R in ", src_dir)
+  } else {
+    .colab_msg("TP1 compact bundle already unpacked in %s", file.path(src_dir, .colab_tp1_dir))
+  }
+
+  if (!file.exists(utils_file)) stop("Missing TP1 helper file: ", utils_file)
+  source(utils_file)
+
+  if (install) {
+    if (!exists("setup_teaching_packages", mode = "function")) {
+      stop("TP1 utils.R does not define setup_teaching_packages(); cannot install packages")
+    }
+    setup_teaching_packages()
+  }
+
+  missing <- .colab_tp1_missing(src_dir)
+  if (length(missing)) {
+    stop("TP1 setup incomplete; missing required file(s): ", paste(missing, collapse = ", "))
+  }
+
+  .colab_msg("TP1 compact bundle ready: %s", file.path(src_dir, .colab_tp1_dir))
+  .colab_msg("Working directory: %s", getwd())
+  .colab_msg("Setup done in %.1f min.", as.numeric(difftime(Sys.time(), t0, units = "mins")))
+  invisible(TRUE)
+}
+
+## ---------------------------------------------------------------------------
 ## Public entry point
 ## ---------------------------------------------------------------------------
 
@@ -219,6 +281,12 @@ colab_setup <- function(tp = c("R_TP1", "R_TP2", "R_beginner"),
   if (!dir.exists(src_dir)) src_dir <- tp_dir
   data_dir <- file.path(tp_dir, "data")
   if (!dir.exists(tp_dir)) stop("Directory not found: ", tp_dir)
+
+  ## R_TP1 uses only its local compact bundle: never the legacy Bioconductor
+  ## installer or the old Google Drive downloads.
+  if (identical(tp, "R_TP1")) {
+    return(.colab_setup_tp1(tp_dir, src_dir, install = install, t0 = t0))
+  }
 
   if (install) colab_install_packages(.colab_tp_pkgs[[tp]])
 
@@ -239,6 +307,36 @@ colab_status <- function(tp = NULL) {
   if (is.null(tp)) tp <- basename(tp_dir)
   .colab_msg("R %s | %s | %s", getRversion(), R.version$platform, R.version$nickname)
   .colab_msg("Working directory: %s", getwd())
+
+  ## R_TP1 checks the compact bundle unpacked under <TP>/src, not ../data.
+  if (identical(tp, "R_TP1")) {
+    src_dir <- if (basename(getwd()) == "src") getwd() else file.path(tp_dir, "src")
+    if (!dir.exists(src_dir)) src_dir <- tp_dir
+    .colab_msg("TP1 compact bundle (%s):", normalizePath(file.path(src_dir, .colab_tp1_dir),
+                                                         mustWork = FALSE))
+    missing <- .colab_tp1_missing(src_dir)
+    for (f in setdiff(.colab_tp1_files, missing)) {
+      .colab_msg("  %-55s %s", f,
+                 format(file.size(file.path(src_dir, f)), big.mark = " "))
+    }
+    if (length(missing)) {
+      for (f in missing) .colab_msg("  MISSING required file: %s", f)
+      .colab_msg("Data missing for R_TP1: %s", paste(missing, collapse = ", "))
+    }
+
+    pkgs <- .colab_tp_pkgs[["R_TP1"]]
+    have <- vapply(pkgs, function(p) requireNamespace(p, quietly = TRUE), logical(1))
+    .colab_msg("Packages: %d/%d available%s", sum(have), length(have),
+               if (all(have)) "" else paste0(" (missing: ", paste(pkgs[!have], collapse = ", "), ")"))
+
+    ok <- all(have) && length(missing) == 0L
+    if (ok) {
+      .colab_msg("status: READY")
+    } else {
+      .colab_msg("status: INCOMPLETE -- re-run colab_setup(\"R_TP1\")")
+    }
+    return(invisible(ok))
+  }
 
   data_dir <- normalizePath(file.path(tp_dir, "data"), mustWork = FALSE)
   data_ok <- dir.exists(data_dir)

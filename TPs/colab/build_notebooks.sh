@@ -17,10 +17,15 @@ mk() { # rmd, out, tp
 }
 
 if [ "$mode" = "student" ]; then
-  mk "R_TP1/src/TP1.Rmd"                    "R_TP1/src/TP1.ipynb"                    "R_TP1"
+  native_tp1="$tps/R_TP1/src/TP1.ipynb"
+  if [ ! -f "$native_tp1" ]; then
+    echo "ERROR: native student notebook not found: $native_tp1" >&2
+    echo "R_TP1/src/TP1.ipynb is manually authored and is NOT regenerated from an Rmd." >&2
+    exit 1
+  fi
+  echo "Keeping native student notebook: $native_tp1"
   mk "R_TP2/src/TP2.Rmd"                    "R_TP2/src/TP2.ipynb"                    "R_TP2"
   mk "R_beginner/Rbeginner-exercices-1-3.Rmd" "R_beginner/Rbeginner-exercices-1-3.ipynb" "R_beginner"
-  mk "kaggle/kaggle_starter.Rmd"             "kaggle/kaggle_starter.ipynb"             "R_TP1"
 elif [ "$mode" = "solution" ]; then
   mk "R_TP1/src/TP1_Solution.Rmd"           "R_TP1/src/TP1_solution.ipynb"           "R_TP1"
   mk "R_TP2/src/TP2_solution.Rmd"           "R_TP2/src/TP2_solution.ipynb"           "R_TP2"

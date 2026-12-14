@@ -1,46 +1,166 @@
-## Offline tests of the Colab bootstrap pieces that can run outside Colab.
-source("colab/colab_setup.R")
+## ---------------------------------------------------------------------------
+## Offline regression tests for the Colab bootstrap (R_TP1 compact bundle).
+##
+## Everything here is a TEST FIXTURE built under the R temporary directory.
+## None of it is real teaching data, a real repository clone, a real package
+## install, or a real Colab run. No network access is used.
+##
+## The fixtures are intentionally left in place (no cleanup step).
+## ---------------------------------------------------------------------------
+
+args <- commandArgs(trailingOnly = FALSE)
+file_arg <- grep("^--file=", args, value = TRUE)
+script_dir <- if (length(file_arg)) {
+  dirname(normalizePath(sub("^--file=", "", file_arg[1])))
+} else {
+  getwd()
+}
+source(file.path(script_dir, "colab_setup.R"))
 
 cat("--- parse OK ---\n")
-cat("repos:", paste(names(.colab_repos()), collapse = ","), "->", .colab_repos()[["CRAN"]], "\n")
 
-## 1. download logic (small file, real Drive API, no auth)
-tmp <- file.path(tempdir(), "dl")
-colab_download(c("colors_cancer_type.csv", "sample_submission.csv"), tmp)
-stopifnot(all(c("colors_cancer_type.csv", "sample_submission.csv") %in% list.files(tmp)))
-cat("download OK:", file.size(file.path(tmp, "sample_submission.csv")), "bytes\n")
+## ---------------------------------------------------------------------------
+## Fixture helpers
+## ---------------------------------------------------------------------------
 
-## 2. HTML-instead-of-file detection (the 204 MB case would need confirm=t; we
-##    simulate a bad id and check that we get an error, not a corrupt file)
-bad <- tryCatch({
-  .colab_drive[["does_not_exist"]]
-  "no-error"
-}, error = function(e) "unknown-file")
-cat("unknown file guard:", bad, "\n")
+fixture_root <- tempfile(pattern = "colab_test_fixture_", tmpdir = tempdir())
+dir.create(fixture_root, recursive = TRUE, showWarnings = FALSE)
+cat("TEST FIXTURE root (not teaching data):", fixture_root, "\n")
 
-## 3. clone into a temp root and check the TP layout the notebooks expect
-root <- file.path(tempdir(), "repo")
-assign(".colab_root", root, envir = globalenv())
-invisible(capture.output(colab_clone_repo()))
-for (p in c("TPs/R_TP1/src/TP1.Rmd", "TPs/lib/RenderTable.R", "TPs/img/ifsbm_logo.jpeg")) {
-  stopifnot(file.exists(file.path(root, p)))
+fixture_write <- function(path, text) {
+  dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+  if (grepl("\\.gz$", path)) {
+    con <- gzfile(path, "w")
+    on.exit(close(con), add = TRUE)
+    writeLines(text, con)
+  } else {
+    writeLines(text, path)
+  }
+  invisible(path)
 }
-## the .ipynb files only exist upstream once they have been pushed
-generated <- c("TPs/R_TP1/src/TP1.ipynb", "TPs/R_TP2/src/TP2.ipynb",
-               "TPs/kaggle/kaggle_starter.ipynb")
-cat("notebooks in the clone:",
-    paste(generated[file.exists(file.path(root, generated))], collapse = ", "),
-    "(empty until the notebooks are pushed)\n")
-cat("clone OK:", length(list.files(root)), "entries\n")
 
-## 4. the per-TP data list only names files the bootstrap knows how to fetch
-for (tp in names(.colab_tp_data)) {
-  unknown <- setdiff(.colab_tp_data[[tp]], names(.colab_drive))
-  stopifnot(length(unknown) == 0)
+utils_text <- paste(
+  "## TEST FIXTURE -- harmless stand-in for the real TP1_colab/utils.R.",
+  "## It must not install anything or touch the network.",
+  "setup_teaching_packages <- function(...) {",
+  "  n <- get0(\".test_setup_teaching_packages_calls\", envir = .GlobalEnv,",
+  "            ifnotfound = 0L)",
+  "  assign(\".test_setup_teaching_packages_calls\", n + 1L, envir = .GlobalEnv)",
+  "  invisible(TRUE)",
+  "}",
+  sep = "\n")
+
+## Build a compact bundle exactly like TPs/R_TP1/TP1_colab_bundle.zip, but tiny.
+stage <- file.path(fixture_root, "bundle_stage")
+for (f in .colab_tp1_files) {
+  fixture_write(file.path(stage, f),
+                if (identical(f, "TP1_colab/utils.R")) utils_text else "TEST FIXTURE content")
 }
-cat("data manifest OK:", sapply(.colab_tp_data, length), "\n")
 
-## 5. status helper runs in a TP src dir
-setwd(file.path(root, "TPs/R_TP2/src"))
-invisible(capture.output(ok <- colab_status()))
-cat("status helper OK (packages present locally: ", ok, ")\n")
+tp1_dir <- file.path(fixture_root, "TPs", "R_TP1")
+dir.create(file.path(tp1_dir, "src"), recursive = TRUE, showWarnings = FALSE)
+bundle <- file.path(tp1_dir, "TP1_colab_bundle.zip")
+old_wd <- getwd()
+setwd(stage)
+zip_status <- utils::zip(bundle, files = "TP1_colab", flags = "-r")
+setwd(old_wd)
+stopifnot(identical(zip_status, 0L), file.exists(bundle))
+
+## A minimal repo layout: presence of .git makes colab_clone_repo() a no-op.
+dir.create(file.path(fixture_root, ".git"), showWarnings = FALSE)
+dir.create(file.path(fixture_root, "TPs", "R_beginner"), recursive = TRUE, showWarnings = FALSE)
+dir.create(file.path(fixture_root, "TPs", "R_TP2", "src"), recursive = TRUE, showWarnings = FALSE)
+fixture_write(file.path(fixture_root, "FIXTURE_README.txt"),
+              paste("TEST FIXTURE only -- not real teaching data or results.",
+                    "Generated by test_colab_setup.R.", sep = "\n"))
+
+assign(".colab_root", fixture_root, envir = globalenv())
+
+## ---------------------------------------------------------------------------
+## 1. R_TP1 setup uses the compact bundle only: no legacy download/install
+## ---------------------------------------------------------------------------
+
+real_download <- colab_download
+real_install <- colab_install_packages
+
+legacy_calls <- new.env(parent = emptyenv())
+legacy_calls$download <- 0L
+legacy_calls$install <- 0L
+assign("colab_download", function(...) {
+  legacy_calls$download <- legacy_calls$download + 1L
+  stop("legacy colab_download() must not be called for R_TP1")
+}, envir = globalenv())
+assign("colab_install_packages", function(...) {
+  legacy_calls$install <- legacy_calls$install + 1L
+  stop("legacy colab_install_packages() must not be called for R_TP1")
+}, envir = globalenv())
+
+setup_out <- capture.output(setup_ok <- colab_setup("R_TP1", install = TRUE))
+
+## restore the real helpers for the remaining checks
+assign("colab_download", real_download, envir = globalenv())
+assign("colab_install_packages", real_install, envir = globalenv())
+
+stopifnot(isTRUE(setup_ok))
+stopifnot(identical(legacy_calls$download, 0L))
+stopifnot(identical(legacy_calls$install, 0L))
+stopifnot(identical(get0(".test_setup_teaching_packages_calls", envir = globalenv()), 1L))
+stopifnot(any(grepl("TP1 compact bundle ready", setup_out)))
+
+src_dir <- file.path(tp1_dir, "src")
+stopifnot(identical(normalizePath(getwd()), normalizePath(src_dir)))
+stopifnot(length(.colab_tp1_missing(src_dir)) == 0L)
+cat("R_TP1 setup OK (compact bundle, no legacy helpers)\n")
+
+## ---------------------------------------------------------------------------
+## 2. R_TP1 status: READY with intact files, INCOMPLETE when one is missing
+## ---------------------------------------------------------------------------
+
+ready_out <- capture.output(ready <- colab_status("R_TP1"))
+stopifnot(isTRUE(ready))
+stopifnot(any(grepl("status: READY", ready_out)))
+cat("R_TP1 status READY OK\n")
+
+split_file <- file.path(src_dir, "TP1_colab/data/split.csv")
+stopifnot(file.remove(split_file))
+incomplete_out <- capture.output(incomplete <- colab_status("R_TP1"))
+stopifnot(!isTRUE(incomplete))
+stopifnot(any(grepl("status: INCOMPLETE", incomplete_out)))
+stopifnot(any(grepl("MISSING required file", incomplete_out)))
+stopifnot(any(grepl("split.csv", incomplete_out)))
+cat("R_TP1 status INCOMPLETE (missing split.csv) OK\n")
+
+## ---------------------------------------------------------------------------
+## 3. Package and legacy data manifests are unchanged / still complete
+## ---------------------------------------------------------------------------
+
+stopifnot(identical(.colab_tp_pkgs$R_TP1, c("glmnet", "ranger", "jsonlite")))
+stopifnot(identical(.colab_tp_pkgs$R_TP2, c(.colab_cran, .colab_bioc)))
+stopifnot(identical(.colab_tp_pkgs$R_beginner,
+                    c("dplyr", "knitr", "rmarkdown", "tidyr", "tibble")))
+
+legacy_tp2_data <- c("CancerGeneCensusCOSMIC_20240117.csv", "colors_cancer_type.csv",
+                     "colors_oncoplot.csv", "lihc_mut_exp.RDS",
+                     "X_train_metadata.csv.gz", "summary_activity_cancer_type.tsv",
+                     "signatures_cosmic_sbs_96_v3.4_grch38.tsv",
+                     "aetiologies_and_colors_cosmic_sbs_96_v3.4.tsv")
+stopifnot(identical(.colab_tp_data$R_TP2, legacy_tp2_data))
+stopifnot(identical(.colab_tp_data$R_beginner, character(0)))
+stopifnot(identical(.colab_tp_data$R_TP1, .colab_tp1_files))
+
+## TP2 still references only known legacy Drive files.
+stopifnot(length(setdiff(.colab_tp_data$R_TP2, names(.colab_drive))) == 0L)
+cat("package/data manifests unchanged OK\n")
+
+## ---------------------------------------------------------------------------
+## 4. R_beginner src fallback still works (no src/ -> TP directory)
+## ---------------------------------------------------------------------------
+
+setwd(fixture_root)
+invisible(capture.output(beginner_ok <- colab_setup("R_beginner", install = FALSE)))
+stopifnot(isTRUE(beginner_ok))
+stopifnot(identical(normalizePath(getwd()),
+                    normalizePath(file.path(fixture_root, "TPs", "R_beginner"))))
+cat("R_beginner src fallback OK\n")
+
+cat("ALL OFFLINE TESTS PASSED (fixtures under", fixture_root, ")\n")

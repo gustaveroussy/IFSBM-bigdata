@@ -1,0 +1,9 @@
+# Runtime files created by the native TP1 setup, never source material.
+/TP1_colab/
+/src/TP1_colab/
+/submission.csv
+/src/submission.csv
+/notebook_figures/
+/src/notebook_figures/
+.ipynb_checkpoints/
+.Rhistory

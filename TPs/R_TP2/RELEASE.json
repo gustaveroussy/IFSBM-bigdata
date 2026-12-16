@@ -19,5 +19,7 @@
     "matches_verified_instructor_metrics": true
   },
   "actual_colab_vm_tested": false,
-  "publication_performed": false
+  "publication_performed": true,
+  "publication_commit": "065306b",
+  "publication_check": "Published files fetched anonymously from raw.githubusercontent.com and audited; published setup cell reached status: READY."
 }

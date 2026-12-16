@@ -1,0 +1,23 @@
+{
+  "source_sha256": "c7eeb57cc21c22ea1652da88f02d5d396c083bf5f452681e935754b2c5db7a36",
+  "removed_solution_cells": 10,
+  "removed_measured_answer_prose": 1,
+  "student_cells": 85,
+  "student_scaffolds": 10,
+  "bundle_members": 8,
+  "bundle_bytes": 2119919,
+  "edition": "Native R student notebook",
+  "solutions_included": false,
+  "saved_outputs": 0,
+  "local_zip_only_exploration": {
+    "code_cells": 6,
+    "errors": 0
+  },
+  "private_completed_validation": {
+    "code_cells": 52,
+    "errors": 0,
+    "matches_verified_instructor_metrics": true
+  },
+  "actual_colab_vm_tested": false,
+  "publication_performed": false
+}

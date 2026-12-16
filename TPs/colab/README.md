@@ -2,82 +2,86 @@
 
 ## Sources of truth
 
-- **New TP1:** `R_TP1/src/TP1.ipynb` is a native R notebook exported from the
-  private, manually edited instructor notebook. Do not regenerate it with the
-  old Rmd converter. The public file contains ten scaffolds, no correction cells,
-  no execution outputs and no private validation artifacts. Kaggle is integrated.
-- **Retained TP2 and R beginner:** their Rmd files remain the sources for the
-  existing `rmd2colab.py` conversion. Their lesson files are otherwise unchanged.
+- **TP1 Colab:** `R_TP1/src/TP1.ipynb`, a native solution-free R notebook with
+  ten scaffolds and the integrated Kaggle exercise.
+- **TP2 Colab:** `R_TP2/src/TP2.ipynb`, a native solution-free R notebook with
+  ten scaffolds for mutation patterns, factorisation and survival.
+- Export both from the current private instructor notebook, preserving manual
+  edits and intentional worked examples. Remove correction/instructor-only cells,
+  saved outputs/counts, private execution metadata and measured answer prose.
+  Do not regenerate either native notebook from old Rmd sources.
+- **R beginner:** its retained Rmd remains the converter's source of truth.
 - **Galaxy:** the existing PDF/instructions are unchanged.
 
-## New TP1 distribution
+## Compact distribution
 
-The notebook's complete first cell can download
-`TPs/R_TP1/TP1_colab_bundle.zip` from GitHub after publication, or use a manually
-uploaded zip before publication. It unpacks `TP1_colab/` in its working directory,
-sources `utils.R`, installs missing glmnet/ranger/jsonlite and loads the aligned
-teaching data. A local clone opened from `src/` finds the zip in its parent folder.
-No Drive mount, old full TPM matrix, cBioPortal setup or Bioconductor stack is
-needed for TP1. R/IRkernel provides the notebook display infrastructure.
+Each native notebook has a complete setup cell that accepts its matching zip in
+the current directory or its parent, otherwise downloading the published bundle:
 
-The shared `colab_setup("R_TP1")` entry point is retained for compatibility. It
-clones the repo, unpacks the same local bundle into TP1's src directory and uses
-the compact helper setup. It must not call the legacy Drive downloader or
-Bioconductor installer for TP1. TP2 and R-beginner setup behavior is retained.
+- `TPs/R_TP1/TP1_colab_bundle.zip` → `TP1_colab/`
+- `TPs/R_TP2/TP2_colab_bundle.zip` → `TP2_colab/`
 
-Never put the instructor notebook, generated predictions, hidden challenge
-outcomes, private completed validation copy or rollback archive in this repository.
-Generic helper documentation/examples are not an exercise answer key.
+Setup validates archive paths/contents, installs only missing packages and loads
+compact teaching data. No Drive mount, old large data cache, cBioPortal setup or
+Bioconductor/reference-genome install is needed. R/IRkernel supplies the notebook
+frontend. Runtime-unpacked folders and generated plots are gitignored.
+
+The compatibility entries `colab_setup("R_TP1")` and `colab_setup("R_TP2")` clone
+the repository and use the same local compact bundles. `colab_status()` checks
+required files and per-practical packages. They must not call legacy Drive or
+Bioconductor paths. R-beginner setup retains its five-package CRAN manifest and
+bundled example data. Neither native notebook requires this compatibility clone.
+
+Never put instructor notebooks/HTML, completed validation copies, fitted results,
+hidden challenge outcomes, generated predictions or rollback archives in this
+public repository. Generic supplied helper implementations are not exercise keys.
 
 ## Checks from TPs/
 
 ```sh
 python3 colab/check_tp1_release.py
+python3 colab/check_tp2_release.py
 Rscript colab/test_colab_setup.R
 bash -n colab/build_notebooks.sh
 ```
 
-The release checker is Python-stdlib-only and verifies student tags, cleared
-outputs, checksums and compact data manifests. The bootstrap test is offline,
-using explicitly synthetic temporary fixtures: it checks compact TP1 READY and
-INCOMPLETE states, avoids legacy download/install paths, and retains TP2/beginner
-manifests. It does not claim that a real Colab VM was started.
+Release checks are Python-stdlib-only and verify scaffold tags, absence of answer
+cells/saved outputs/private metadata, archive members and nested data checksums.
+The TP2 check also matches setup's runtime-file integrity identifiers to the zip.
+The bootstrap tests are offline and explicitly synthetic: compact TP1/TP2 READY
+and INCOMPLETE states, package-helper delegation, missing/corrupt/unsafe bundles,
+and R-beginner compatibility. No real Colab VM or package cold install is implied.
 
-A student notebook cannot execute every downstream cell until its exercises are
-completed. Validate the public setup/initial exploration independently; to test
-the full workflow, fill a separate **private** copy from the instructor answers
-and execute it without ever copying it into the public repo.
+Validate a release in layers: static audit; clean zip-only setup and pre-exercise
+exploration; then a separate **private** completed student copy filled from the
+instructor corrections. Compare its numerical outputs with the verified source
+instructor run. An unfilled student notebook cannot execute every dependent cell.
+Never copy the completed validation notebook or its outputs into the public tree.
 
-## Colab acceptance test
-
-Before pushing, upload the local student notebook and matching zip manually to a
-fresh R runtime. After pushing, repeat through the GitHub Colab link and let setup
-download the bundle automatically. Check `status: READY`, R kernel, matrix
-1,526 × 3,999, initial exploration, then the completed exercises and a valid
-790-row `Sample_Id,Cancer_Type` submission. Do not submit to Kaggle automatically.
-Use a second/incognito Google account if testing public access; the owner's
-account can hide sharing-policy failures. Cold-start installation time and live
-Colab rendering remain unverified until this browser test is performed.
-
-## Retained legacy builders
+## Retained converter
 
 ```sh
 bash colab/build_notebooks.sh student
 ```
 
-This validates that native TP1 exists and regenerates **only TP2 and R beginner**.
-It must not overwrite native TP1 or recreate the removed separate Kaggle starter.
-`solution` mode is legacy tooling for a separate private answer-key repository,
-not a command to generate answers in this public checkout.
+This verifies and keeps **both native TP1 and TP2** and regenerates **only
+R beginner**. Test it on a scratch copy so checking the build cannot alter
+retained lesson files. It must not recreate removed TP2 Rmd material or the old
+separate Kaggle starter. `solution` mode is reserved for a separate private
+legacy answer-key checkout and refuses this native student checkout.
 
-TP2 keeps its public-Drive data and larger CRAN/Bioconductor package requirements.
-The converter still supports student/complete-mode chunk filtering, drops
-`include=FALSE`, and turns `include_graphics` into raw-GitHub image references.
-Changing shared tooling must not change the retained practicals' files or setup.
+## Colab acceptance and publication
 
-## Publication
+Before publication, upload the local student notebook and matching zip manually
+to a fresh R Colab runtime; run setup and initial exploration. Complete exercises
+in a private copy for end-to-end testing. After an approved commit/push, repeat
+through the GitHub Colab link and let setup download the archive automatically.
+Use a second/incognito account to check public access: owner sessions can hide
+sharing-policy failures. Check R kernel, `status: READY`, expected data dimensions
+and nonblank plots. TP1 additionally requires a valid 790-row Kaggle prediction
+CSV; do not submit it automatically.
 
-Local files are not visible at the GitHub Colab URL until committed and pushed.
-Review `git diff --stat` and the notebook/bundle audit before publishing. Repository
-push, external uploads and Kaggle submissions require the instructor's approval;
-none is performed by these preparation scripts.
+GitHub/Colab links cannot serve local changes until publication. Local R execution
+and offline tests do not establish live Colab rendering or cold-start timings.
+Pushes, external uploads and Kaggle submissions require explicit approval; none
+is performed by these preparation scripts.

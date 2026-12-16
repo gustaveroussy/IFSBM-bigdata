@@ -8,6 +8,11 @@
 TPs/R_TP1/data
 TPs/R_TP2/data
 
+# TP2 runtime-unpacked bundles and generated plots
+TPs/R_TP2/**/TP2_colab/
+TPs/R_TP2/**/tp2_notebook_figures/
+TPs/R_TP2/**/Rplots.pdf
+
 # Pythhon
 __pycache__
 .ipynb_checkpoints

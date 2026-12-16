@@ -35,6 +35,9 @@ Les TPs `R` se font dans **Google Colab** (noyau R), dans un simple navigateur :
 abonnement payant. Les notebooks, la façon de sauvegarder votre travail dans votre Google Drive et le dépannage sont
 décrits dans [`TPs/README.md`](TPs/README.md).
 
+* [**TP1 Colab**](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb) — transcriptomique, régression et classification.
+* [**TP2 Colab**](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb) — mutations, signatures, NMF et survie.
+
 ### Objectif
 
 Les données de séquençage nouvelle génération (*next-generation sequencing* - *NGS* - en anglais) révolutionnent les

@@ -8,5 +8,14 @@
   "files": {
     "src/TP1.ipynb": "e2c64e4fb78c2b2f4d10f8986ab824255ca62734486d0a748398b1dae2ed6160",
     "TP1_colab_bundle.zip": "daf7a9d558558b24ed7c72a5e2884066d5e94922ffc0384007737127000e530c"
+  },
+  "student_notebook_contains_solutions": false,
+  "corrections": {
+    "notebook": "src/TP1_solution.ipynb",
+    "notebook_sha256": "44836506beb8a26b5c06483189983d8c1c986007ba797760343015838dcf5bab",
+    "html": "TP1_solution.html",
+    "html_sha256": "c7219349a92532d22be716202bee5c681aa909f90794e3ba67e0f0c85e2b4159",
+    "solution_cells": 10,
+    "scaffold_cells": 10
   }
 }

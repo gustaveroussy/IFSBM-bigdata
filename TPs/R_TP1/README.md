@@ -4,7 +4,9 @@
 
 This student edition contains ten exercises and no exercise corrections or saved
 execution outputs. The Kaggle introduction is integrated into the final section;
-there is no separate starter notebook to download.
+there is no separate starter notebook to download. The exercise corrections are
+published separately: [TP1 solution notebook in Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1_solution.ipynb)
+and [TP1 solution HTML](TP1_solution.html).
 
 ## Run in Colab
 
@@ -65,6 +67,14 @@ two model families and at least one feature-selection/engineering strategy, and
 state what AI assistance you used and what you verified yourself. Kaggle
 participation is 50% of the module grade; the report is most of that share and
 leaderboard position only a small fraction. Code is an appendix or linked archive.
+
+## Corrections
+
+- [TP1 solution notebook](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1_solution.ipynb):
+  runnable in Colab, all cells executed with their outputs. Each `solution` cell
+  immediately follows the corresponding blank `scaffold` cell.
+- [TP1 solution HTML](TP1_solution.html): self-contained rendered correction;
+  download the file from GitHub and open it in a browser.
 
 ## Local integrity check
 

@@ -54,6 +54,14 @@ CRAN as needed; the retired Bioconductor/genome stack is not used.
 The notebook is the source of truth for this student edition. Do not regenerate
 it from an older Rmd or mix it with old `lihc_mut_exp.RDS`/Drive-download materials.
 
+## Corrections
+
+- [TP2 solution notebook](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2_solution.ipynb):
+  runnable in Colab, all cells executed with their outputs. Each `solution` cell
+  immediately follows the corresponding blank `scaffold` cell.
+- [TP2 solution HTML](TP2_solution.html): self-contained rendered correction;
+  download the file from GitHub and open it in a browser.
+
 ## Scientific scope
 
 The supplied data are public TCGA LIHC teaching data, with OncoKB candidate genes,

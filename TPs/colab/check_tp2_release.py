@@ -50,9 +50,32 @@ def audit(root):
             assert f'"{name}"="{hashlib.md5(archive.read(name)).hexdigest()}"' in first,'Setup/bundle mismatch: '+name
         assert 'setup_tp2_packages <- function()' in archive.read('TP2_colab/utils.R').decode()
     public_files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
-    expected={'src/TP2.ipynb','TP2_colab_bundle.zip','README.md','RELEASE.json','SHA256SUMS'}
+    expected={'src/TP2.ipynb','TP2_colab_bundle.zip','README.md','RELEASE.json','SHA256SUMS',
+              'src/TP2_solution.ipynb','TP2_solution.html'}
     assert public_files==expected,('Unexpected public files',public_files-expected)
-    print(f'PASS: {len(notebook["cells"])} cells, ten scaffolds, no answer cells or saved outputs; runtime/checksum/setup integrity verified.')
+    # Published corrections: same ten exercises, correction after each blank statement, outputs kept.
+    solution=json.loads((root/'src/TP2_solution.ipynb').read_text())
+    assert solution['metadata']['kernelspec']['name']=='ir','Solution notebook must select R'
+    first_student=next(c for c in notebook['cells'] if c['cell_type']=='code')['source']
+    first_solution=next(c for c in solution['cells'] if c['cell_type']=='code')['source']
+    assert first_solution==first_student,'Solution setup must match the student setup cell'
+    pairs={}
+    for cell in solution['cells']:
+        tags=cell.get('metadata',{}).get('tags',[])
+        for tag in tags:
+            if tag.startswith('exercise-'):
+                kind='solution' if 'solution' in tags else 'scaffold' if 'scaffold' in tags else None
+                if kind:pairs.setdefault(tag,set()).add(kind)
+        source=cell.get('source','');source=''.join(source) if isinstance(source,list) else source
+        assert 'Instructor-review' not in source and '/Users/' not in source,'Private prose or path in correction'
+    assert all(v=={'scaffold','solution'} for v in pairs.values()) and len(pairs)==10,pairs
+    html_text=(root/'TP2_solution.html').read_text()
+    assert html_text.startswith('<!DOCTYPE html>') and 'Instructor-review' not in html_text
+    assert html_text.count('data:image/png')>=20,'Correction HTML lost its figures'
+    declared={line.split('  ',1)[1] for line in (root/'SHA256SUMS').read_text().splitlines()}
+    on_disk={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and p.name!='SHA256SUMS'}
+    assert declared==on_disk,('SHA256SUMS coverage',declared^on_disk)
+    print(f'PASS: {len(notebook["cells"])} cells, ten scaffolds, no answer cells or saved outputs; runtime/checksum/setup integrity verified; TP2 corrections verified.')
 
 
 if __name__=='__main__':

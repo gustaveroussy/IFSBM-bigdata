@@ -2,12 +2,18 @@
 
 ## Choose the practical
 
-| Practical | Notebook or instructions | Open in Colab |
-|---|---|---|
-| R prerequisites | `R_beginner/Rbeginner-exercices-1-3.ipynb` | [R beginner Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb) |
-| **TP1: transcriptomics, regression and classification** | `R_TP1/src/TP1.ipynb` — includes the Kaggle starter exercise | [TP1 Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb) |
-| **TP2: mutation patterns, NMF and survival** | `R_TP2/src/TP2.ipynb` | [TP2 Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb) |
-| Galaxy variant practical | `TP1_Galaxy/README.txt` and `TP1_Galaxy/IFSBM-TP-variants.pdf` | Use [Galaxy Europe](https://usegalaxy.eu/) |
+| Practical | Notebook or instructions | Open in Colab | Corrections |
+|---|---|---|---|
+| R prerequisites | `R_beginner/Rbeginner-exercices-1-3.ipynb` | [R beginner Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_beginner/Rbeginner-exercices-1-3.ipynb) | `R_beginner/Rbeginner-exercices-1-3.corr.Rmd` |
+| **TP1: transcriptomics, regression and classification** | `R_TP1/src/TP1.ipynb` — includes the Kaggle starter exercise | [TP1 Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb) | [TP1 solution HTML](R_TP1/TP1_solution.html) · [TP1 solution notebook](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1_solution.ipynb) |
+| **TP2: mutation patterns, NMF and survival** | `R_TP2/src/TP2.ipynb` | [TP2 Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb) | [TP2 solution HTML](R_TP2/TP2_solution.html) · [TP2 solution notebook](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2_solution.ipynb) |
+| Galaxy variant practical | `TP1_Galaxy/README.txt` and `TP1_Galaxy/IFSBM-TP-variants.pdf` | Use [Galaxy Europe](https://usegalaxy.eu/) | |
+
+**TP1 and TP2 corrections are provided.** The solution notebook contains the ten
+exercises with their correction cells and the executed outputs; the HTML file is
+a self-contained rendering of the same correction (use **Download** on the GitHub
+page and open the file in a browser). The `scaffold` cells stay blank, exactly as
+in the student notebook.
 
 ## TP1 Colab and TP2 Colab: start here
 
@@ -45,6 +51,15 @@ and compare at least two model families and one feature-selection/engineering
 strategy. Declare AI assistance and what you checked yourself. Code accompanies
 the report; a bare notebook is not the assessed document. Kaggle participation is
 50% of the module grade, mostly the report; rank contributes only a small fraction.
+The other half of the module grade is the Galaxy pipeline report (Monday practical).
+
+## Solutions
+
+The corrections of the TP1 and TP2 exercises are provided as a solution notebook
+(Colab, executed outputs included) and as a self-contained HTML rendering next
+to each practical's README: `R_TP1/TP1_solution.{ipynb,html}` and
+`R_TP2/TP2_solution.{ipynb,html}`. Read the solutions after attempting the
+exercises; `scaffold` cells remain blank in the correction notebook.
 
 ## R beginner
 

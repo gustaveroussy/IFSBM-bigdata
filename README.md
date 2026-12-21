@@ -38,6 +38,13 @@ décrits dans [`TPs/README.md`](TPs/README.md).
 * [**TP1 Colab**](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1.ipynb) — transcriptomique, régression et classification.
 * [**TP2 Colab**](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2.ipynb) — mutations, signatures, NMF et survie.
 
+Les corrections de ces deux TP sont disponibles dans le dépôt : une version HTML à
+lire dans un navigateur (télécharger le fichier) et un notebook corrigé exécuté,
+ouvrable dans Colab.
+
+* [TP1 correction HTML](TPs/R_TP1/TP1_solution.html) · [TP1 correction Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP1/src/TP1_solution.ipynb)
+* [TP2 correction HTML](TPs/R_TP2/TP2_solution.html) · [TP2 correction Colab](https://colab.research.google.com/github/gustaveroussy/IFSBM-bigdata/blob/master/TPs/R_TP2/src/TP2_solution.ipynb)
+
 ### Objectif
 
 Les données de séquençage nouvelle génération (*next-generation sequencing* - *NGS* - en anglais) révolutionnent les

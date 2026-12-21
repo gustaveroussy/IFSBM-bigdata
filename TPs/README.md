@@ -51,7 +51,6 @@ and compare at least two model families and one feature-selection/engineering
 strategy. Declare AI assistance and what you checked yourself. Code accompanies
 the report; a bare notebook is not the assessed document. Kaggle participation is
 50% of the module grade, mostly the report; rank contributes only a small fraction.
-The other half of the module grade is the Galaxy pipeline report (Monday practical).
 
 ## Solutions
 
@@ -72,6 +71,13 @@ remain separate from the compact TP1/TP2 bundles.
 
 Create an account at <https://usegalaxy.eu/> and follow the retained PDF. IGV is
 available at <https://software.broadinstitute.org/software/igv/download>.
+
+The Galaxy report is **two slides with a screenshot and a caption**:
+
+- **Your workflow** (graphical view). The caption recalls in a few words the role
+  of each main step.
+- **IGV view of a somatic mutation.** The caption gives the method used to obtain
+  it, the somatic P value and the gene name.
 
 ## Files and troubleshooting
 
